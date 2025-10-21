@@ -6,8 +6,8 @@ Module.register("MMM-Comics", {
         // Choose one or more of ["dilbert", "xkcd", "garfield", "peanuts", "calvin+hobbes", "ruthe", "dilbert_de"]
         updateInterval : 1000 * 60 * 10,	// 10 minutes
         coloredImage: false,
-        maxWidth: 500,
-        maxHeight: 500,
+        maxWidth: 1000,
+        maxHeight: 1000,
         timeForDaily: [6, 9],			//place start and end hour here, divided by comma, e.g. [6, 9], please use 24h format!
         debug: false
     },

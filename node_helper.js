@@ -2,7 +2,7 @@
 Node helper for MMM-Comics module
 ****************/
 
-var request = require("request");
+const fetch = require("node-fetch");
 var NodeHelper = require("node_helper");
 var cheerio = require("cheerio");
 var moment = require("moment");
@@ -135,25 +135,22 @@ module.exports = NodeHelper.create({
   
   getCalvinandHobbes: function (random) {
     var self = this;
-    var url = "https://www.gocomics.com/calvinandhobbes/";
     this.log("-> Calvin and Hobbes request");
-    var start = new Date (1985, 11, 18);
+    var start = new Date(1985, 11, 18);
     var end = new Date(1995, 12, 31);
-    var comicDate = (random) ? new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime())) : end;
-    url += moment(comicDate).format("YYYY/MM/DD") + "/";
-    this.log("Trying url: "+url);
-    request(url, function (error, response, body) {
-      var $ = cheerio.load(body);
-      //console.log($(".img-fluid"));
-      var src = $(".item-comic-image .img-fluid").attr('src');
-      self.log("Calvin and Hobbes -> " + src);
-      self.sendSocketNotification("COMIC", {
-        img : src
-      });
+    let date = new Date();
+    var comicDate = (random) ? new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime())) : date.setFullYear(date.getFullYear() - 11);
+    var url = "https://picayune.uclick.com/comics/ch/" +
+      moment(comicDate).format("YYYY") +
+      "/ch" +
+      moment(comicDate).format("YYMMDD") +
+      ".gif";
+    this.log("Calvin and Hobbes -> " + url);
+    self.sendSocketNotification("COMIC", {
+      img: url
     });
     return;
   },
-
   getDilbert: function (lang, random) {
     var self = this;
     var url = (lang == "en") ? "https://dilbert.com/" : "https://www.ingenieur.de/unterhaltung/dilbert/" ;
